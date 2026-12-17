@@ -1,9 +1,12 @@
 const { before, after } = require('node:test');
+const { tmpdir } = require('node:os');
 const { readFileSync, mkdirSync, mkdtempSync, rmSync } = require('node:fs');
 const { resolve, join } = require('node:path');
 const { SOURCE, PROJECT_LIST_FILES } = require('./source');
 
 const PROJECTS_URL = 'https://chatgpt.com/projects';
+const CHROMIUM_ERROR_URL = 'chrome-error://chromewebdata/';
+const BROWSER_TMPDIR = tmpdir();
 const RUNTIME = resolve(__dirname, '../.runtime');
 mkdirSync(RUNTIME, { recursive: true });
 for (const name of ['TMPDIR', 'TMP', 'TEMP']) process.env[name] = RUNTIME;
@@ -13,10 +16,12 @@ const WAIT_MS = 10000;
 const TEST_TIMEOUT_MS = 40000;
 const launchOptions = {
   headless: true,
+  env: { ...process.env, TMPDIR: BROWSER_TMPDIR, TMP: BROWSER_TMPDIR, TEMP: BROWSER_TMPDIR },
   ...(process.env.TEST_CHROMIUM_EXECUTABLE ? { executablePath: process.env.TEST_CHROMIUM_EXECUTABLE } : { channel: 'chromium' }),
 };
 
 async function routeProjects(context) {
+  await context.setOffline(true);
   const html = readFileSync(join(__dirname, 'projects.html'), 'utf8');
   const script = readFileSync(join(__dirname, 'projects.js'), 'utf8');
   await context.route('**/*', async (route) => {
@@ -25,6 +30,20 @@ async function routeProjects(context) {
     else if (url === 'https://chatgpt.com/fixture-projects.js') await route.fulfill({ contentType: 'text/javascript; charset=utf-8', body: script });
     else if (url.startsWith('chrome-extension://')) await route.continue();
     else await route.abort();
+  });
+  context.on('page', (page) => {
+    let fixtureNavigationStarted = false;
+    function handleNavigation(frame) {
+      if (fixtureNavigationStarted || frame !== page.mainFrame()) return;
+      const url = frame.url();
+      if (url !== CHROMIUM_ERROR_URL && !url.startsWith(PROJECTS_URL)) return;
+      fixtureNavigationStarted = true;
+      void page.goto(PROJECTS_URL).catch((error) => {
+        console.error(`模擬プロジェクト画面の読み込みに失敗しました: ${error.message}`);
+      });
+    }
+    page.on('framenavigated', handleNavigation);
+    handleNavigation(page.mainFrame());
   });
 }
 
