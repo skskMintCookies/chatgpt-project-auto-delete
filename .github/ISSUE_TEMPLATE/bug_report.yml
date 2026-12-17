@@ -1,0 +1,36 @@
+name: 不具合報告
+description: 拡張機能で発生した不具合を報告する
+body:
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: 発生した問題
+      description: 実際に発生した現象を記述してください。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: 再現手順
+      description: 問題が発生するまでの操作を順番に記述してください。
+    validations:
+      required: true
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: 期待する動作
+      description: 本来どのように動作するべきかを記述してください。
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 使用環境
+      description: 使用しているOS、ブラウザおよび拡張機能のバージョンを記述してください。
+    validations:
+      required: true
+  - type: textarea
+    id: additional_information
+    attributes:
+      label: 補足情報
+      description: エラーメッセージや問題の説明に必要な情報があれば記述してください。

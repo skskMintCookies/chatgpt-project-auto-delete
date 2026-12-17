@@ -1,0 +1,31 @@
+name: 機能追加・改善要望
+description: 拡張機能の機能追加や仕様改善を提案する
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: 目的
+      description: 実現したいことを記述してください。
+    validations:
+      required: true
+  - type: textarea
+    id: background_and_rationale
+    attributes:
+      label: 背景・必要性
+      description: 機能の追加・改善が必要となった背景や理由を記述してください。
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: 要求仕様
+      description: 追加・変更する機能と期待する動作を記述してください。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: 受入条件
+      description: 要求仕様を満たしたと判定するための観測可能な条件を記述してください。
+    validations:
+      required: true

@@ -1,0 +1,19 @@
+{
+  "name": "chatgpt-project-auto-delete-tests",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"{unit,integration,ui,static,e2e}/**/*.test.js\"",
+    "test:unit": "node --test --test-concurrency=1 \"unit/**/*.test.js\"",
+    "test:integration": "node --test --test-concurrency=1 \"integration/**/*.test.js\"",
+    "test:ui": "node --test --test-concurrency=1 \"ui/**/*.test.js\"",
+    "test:static": "node --test \"static/**/*.test.js\"",
+    "test:non-e2e": "node --test --test-concurrency=1 \"{unit,integration,ui,static}/**/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=1 \"e2e/**/*.test.js\""
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

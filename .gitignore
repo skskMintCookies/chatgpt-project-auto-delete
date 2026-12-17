@@ -1,0 +1,9 @@
+# Extension packages and signing key
+/src.crx
+/src.pem
+
+# Project distribution archives
+/chatgpt-project-auto-delete_*.zip
+
+# Project archive directory
+/archive

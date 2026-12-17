@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Project Auto Delete",
+  "version": "1.0",
+  "description": "Select and delete ChatGPT projects through the public ChatGPT web UI only.",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "action": {
+    "default_title": "ChatGPT Project Auto Delete",
+    "default_popup": "popup/popup.html"
+  }
+}

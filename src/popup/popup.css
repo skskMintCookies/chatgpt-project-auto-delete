@@ -1,0 +1,163 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.5 system-ui, sans-serif;
+  --border: color-mix(in srgb, CanvasText 18%, Canvas);
+  --space: 12px;
+  /* 操作欄も収まらない場合は文書全体をスクロールする。 */
+  overflow-y: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-block-size: var(--preferred-block-size, 0px);
+  background: Canvas;
+  color: CanvasText;
+}
+
+/* ホストに要求する高さと、現在の表示に使用する高さを分離する。 */
+:root[data-list-scroll] {
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+:root[data-list-scroll] main {
+  position: sticky;
+  inset-block-start: 0;
+  max-block-size: var(--available-block-size);
+}
+
+/* コンテンツの固有サイズを基準にする。 */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  padding: var(--space);
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+header,
+footer {
+  display: grid;
+  gap: 8px;
+  flex: none;
+  min-inline-size: 0;
+}
+
+h1 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.actions,
+.selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.selection {
+  justify-content: space-between;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: Canvas;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.status {
+  border: 1px solid var(--border);
+  padding: var(--space);
+  border-radius: 6px;
+  flex: none;
+  overflow-wrap: break-word;
+}
+
+#operation:not(:empty),
+#notice:not(:empty) {
+  margin-block-start: 6px;
+}
+
+progress {
+  inline-size: 100%;
+}
+
+#projects,
+.project-list {
+  min-inline-size: 0;
+}
+
+.project-list {
+  min-block-size: 0;
+  flex: 0 1 auto;
+}
+
+:root[data-list-scroll] .project-list {
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+}
+
+.project-list:has(> #projects:not(:empty)) {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.project {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+}
+
+.project + .project {
+  border-block-start: 1px solid var(--border);
+}
+
+.project input {
+  flex: none;
+  margin-block-start: 4px;
+}
+
+.project span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+footer p {
+  font-size: 12px;
+}
+
+#delete {
+  background: #b4232b;
+  color: white;
+}

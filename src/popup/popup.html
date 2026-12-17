@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChatGPT Project Auto Delete</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="../shared/protocol.js" defer></script>
+    <script src="layout.js" defer></script>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>ChatGPT Project Auto Delete</h1>
+        <div class="actions">
+          <button id="refresh" type="button" disabled>再取得</button>
+          <button id="show-tab" type="button" disabled>ChatGPT タブを表示</button>
+        </div>
+      </header>
+      <section class="status" aria-live="polite">
+        <p id="status">読み込み中です。</p>
+        <p id="operation"></p>
+        <p id="notice"></p>
+        <progress id="progress" hidden></progress>
+      </section>
+      <section class="selection">
+        <p id="count">0 / 0 件選択</p>
+        <div class="actions">
+          <button id="select-all" type="button" disabled>全選択</button>
+          <button id="clear-all" type="button" disabled>全解除</button>
+        </div>
+      </section>
+      <section class="project-list" aria-label="プロジェクト一覧">
+        <div id="projects"></div>
+      </section>
+      <footer>
+        <p>削除したプロジェクトは元に戻せません。</p>
+        <button id="delete" type="button" disabled>選択したプロジェクトを削除</button>
+      </footer>
+    </main>
+  </body>
+</html>
