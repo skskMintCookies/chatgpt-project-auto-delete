@@ -330,3 +330,11 @@ Web サイトへのアクセス権限は `https://chatgpt.com/*` に限定され
 - [ChatGPT のプロジェクト — OpenAI Help Center](https://help.openai.com/ja-jp/articles/10169521-projects-in-chatgpt)
 - [ChatGPT のメニューと操作項目の言語変更 — OpenAI Help Center](https://help.openai.com/ja-jp/articles/8357869-changing-the-language-of-chatgpts-menus-and-controls)
 - [Chrome 拡張機能の登録方法 — Chrome for Developers](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world?hl=ja)
+
+## ライセンス
+
+Copyright 2026 skskMintCookies. All rights reserved.
+
+本プロジェクトはライセンスによる利用許諾を付与しません。適用法令または GitHub の利用規約により認められる場合を除き、本プロジェクトの使用、複製、改変および再配布には著作権者の許諾が必要です。本 README のインストール方法および使用方法の記載は、利用許諾を付与するものではありません。
+
+第三者の著作物および依存ライブラリには、それぞれのライセンスが適用されます。
